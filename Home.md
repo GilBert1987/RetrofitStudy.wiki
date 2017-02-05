@@ -6,3 +6,12 @@
  5. 实现一个NodeJs Server 模拟真实的服务器
  6. 方便的支持Mock
  7. 支持自定义Cache
+
+依赖和参考项目
+1. https://github.com/alighters/AndroidDemos
+2. npm modules express body-parser
+
+参考文献
+http://expressjs.com/
+https://github.com/alighters/AndroidDemos
+
