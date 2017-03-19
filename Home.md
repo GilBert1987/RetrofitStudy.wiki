@@ -24,6 +24,37 @@
     }
 ```
 
+```java
+    void setupStreamHandler() {
+        // Check for a cached (previously looked up) handler for
+        // the requested protocol.
+        streamHandler = streamHandlers.get(protocol);
+        if (streamHandler != null) {
+            return;
+        }
+        if (protocol.equals("http")) {
+            try {
+                String name = "com.android.okhttp.HttpHandler";
+                streamHandler = (URLStreamHandler) Class.forName(name).newInstance();
+            } catch (Exception e) {
+                throw new AssertionError(e);
+            }
+        } else if (protocol.equals("https")) {
+            try {
+                String name = "com.android.okhttp.HttpsHandler";
+                streamHandler = (URLStreamHandler) Class.forName(name).newInstance();
+            } catch (Exception e) {
+                throw new AssertionError(e);
+            }
+        } else if (protocol.equals("jar")) {
+            streamHandler = new JarHandler();
+        }
+        if (streamHandler != null) {
+            streamHandlers.put(protocol, streamHandler);
+        }
+    }
+```
+
 ###什么是Retrofit 它的使用方法API 简介
 
 ###内部原理
