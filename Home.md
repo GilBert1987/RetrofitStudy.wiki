@@ -8,6 +8,21 @@
 * 支持自定义Cache 100%
 
 ###URL Connection和 OkHttp 之间的关系
+```java
+    /**
+     * Sets the stream handler factory for this VM.
+     *
+     * @throws Error if a URLStreamHandlerFactory has already been installed
+     *     for the current VM.
+     */
+    public static synchronized void setURLStreamHandlerFactory(URLStreamHandlerFactory factory) {
+        if (streamHandlerFactory != null) {
+            throw new Error("Factory already set");
+        }
+        streamHandlers.clear();
+        streamHandlerFactory = factory;
+    }
+```
 
 ###什么是Retrofit 它的使用方法API 简介
 
