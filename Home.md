@@ -66,7 +66,7 @@
 怎么统计网络请求时间?
 
 ###什么是Retrofit 它的使用方法API 简介
-[[./retrofit_intro.png]]
+[[retrofit_intro.png]]
 
 ###内部原理
 
