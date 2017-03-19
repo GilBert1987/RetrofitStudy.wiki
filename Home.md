@@ -8,6 +8,15 @@
 * 支持自定义Cache 100%
 
 ###URL Connection和 OkHttp 之间的关系
+首先是conn = (HttpURLConnection) myUrl.openConnection();
+
+```java
+    public URLConnection openConnection() throws IOException {
+        return streamHandler.openConnection(this);
+    }
+
+```
+
 ```java
     /**
      * Sets the stream handler factory for this VM.
