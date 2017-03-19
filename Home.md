@@ -7,6 +7,14 @@
 * 方便的支持Mock 40%
 * 支持自定义Cache 100%
 
+###URL Connection和 OkHttp 之间的关系
+
+###什么是Retrofit 它的使用方法API 简介
+
+###
+
+### 会增加多大的安装包
+
 依赖和参考项目
 1. https://github.com/alighters/AndroidDemos
 2. npm modules express body-parser
