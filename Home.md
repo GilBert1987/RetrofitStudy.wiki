@@ -65,7 +65,8 @@
 ```
 怎么统计网络请求时间?
 
-###什么是Retrofit 它的使用方法API 简介
+###什么是Retrofit 它 的使用方法API 简介
+* Retrofit 是Square公司提供的高效的Http库
 [[retrofit_intro.png]]
 
 ###内部原理
