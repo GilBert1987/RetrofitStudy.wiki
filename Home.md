@@ -77,11 +77,7 @@ public interface IUserProfileService {
 
     @FormUrlEncoded
     @POST("/users/{user}/profile")
-    Observable<ResultModel> updateUserProfile(@Field("userId") String userId, @Body UserProfile profile);
-
-    
-    @GET("widget/list")
-    Call<List<Widget>> widgetList();
+    Call<ResultModel> updateUserProfile(@Field("userId") String userId, @Body UserProfile profile);
 }
 ```
 * API 使用
