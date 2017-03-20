@@ -66,17 +66,22 @@
 怎么统计网络请求时间?
 
 ###什么是Retrofit 它 的使用方法API 简介
-* Retrofit 是Square公司提供的高效的Http库
-* 将底层的代码都封装起来只是暴露出了我们业务中的数据模型和操作方法
+* Retrofit 是Square公司提供的高效的Http库,基于OK HTTP提供网络访问功能
+* 将底层的代码都封装起来, 应用关注业务中的数据模型和操作方法
 * API 设计
 ```java
 public interface IUserProfileService {
+    @Headers("Cache-Control: max-age=6400")
     @GET("/users/{user}/profile")
     Observable<Response<UserProfile>> getUserProfile(@Query("userId") String userId);
 
     @FormUrlEncoded
     @POST("/users/{user}/profile")
     Observable<ResultModel> updateUserProfile(@Field("userId") String userId, @Body UserProfile profile);
+
+    
+    @GET("widget/list")
+    Call<List<Widget>> widgetList();
 }
 ```
 * API 使用
@@ -95,13 +100,20 @@ sRetrofit = new Retrofit.Builder().client(sOkHttpClient)
                         .addCallAdapterFactory(RxJavaCallAdapterFactory.create())
                         .addConverterFactory(GsonConverterFactory.create())
                         .build();
-IUserProfileService service = sRetrofit.create(IUserProfileService.class);
-service.getUserProfile("123456")
+
+RetrofitUtil.getInstance(this)
+      .get(IUserProfileService.class)
+      .getUserProfile("498238400")
+      .subscribeOn(Schedulers.io())
+      .observeOn(AndroidSchedulers.mainThread())
+      .subscribe(new Subscriber<Response<UserProfile>>() {
+                });
 ```
 
 [[retrofit_intro.png]]
 
 ###内部原理
+
 
 ###项目代码分析
 
