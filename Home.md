@@ -70,7 +70,7 @@
 * 将底层的代码都封装起来只是暴露出了我们业务中的数据模型和操作方法
 * API 设计
 ```java
-public interface IApiService {
+public interface IUserProfileService {
     @GET("/users/{user}/profile")
     Observable<Response<UserProfile>> getUserProfile(@Query("userId") String userId);
 
@@ -78,6 +78,25 @@ public interface IApiService {
     @POST("/users/{user}/profile")
     Observable<ResultModel> updateUserProfile(@Field("userId") String userId, @Body UserProfile profile);
 }
+```
+* API 使用
+```java
+OkHttpClient.Builder clientBuilder = new OkHttpClient().newBuilder();
+HttpLoggingInterceptor httpLoggingInterceptor = new HttpLoggingInterceptor();
+httpLoggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
+clientBuilder.addInterceptor(httpLoggingInterceptor);
+clientBuilder.addInterceptor(new AddParamIterceptor());
+CacheInterceptor cacheInterceptor = new CacheInterceptor(mContext);
+clientBuilder.addInterceptor(new SignatureIterceptor()).addInterceptor(cacheInterceptor);
+sOkHttpClient = clientBuilder.build();
+cacheInterceptor.setCache(sOkHttpClient.cache());
+sRetrofit = new Retrofit.Builder().client(sOkHttpClient)
+                        .baseUrl(API)
+                        .addCallAdapterFactory(RxJavaCallAdapterFactory.create())
+                        .addConverterFactory(GsonConverterFactory.create())
+                        .build();
+IUserProfileService service = sRetrofit.create(IUserProfileService.class);
+service.getUserProfile("123456")
 ```
 
 [[retrofit_intro.png]]
