@@ -63,7 +63,7 @@
         }
     }
 ```
-怎么统计网络请求时间?
+*第三方Jar包怎么统一统计网络请求时间?
 
 ###什么是Retrofit 它 的使用方法API 简介
 * Retrofit 是Square公司提供的高效的Http库,基于OK HTTP提供网络访问功能
@@ -113,7 +113,10 @@ RetrofitUtil.getInstance(this)
 [[retrofit_intro.png]]
 
 ###内部原理
-
+1. 动态代理
+2. CallAdapter
+3. Converter
+设计模式
 
 ###项目代码分析
 
