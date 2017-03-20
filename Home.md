@@ -67,6 +67,19 @@
 
 ###什么是Retrofit 它 的使用方法API 简介
 * Retrofit 是Square公司提供的高效的Http库
+* 将底层的代码都封装起来只是暴露出了我们业务中的数据模型和操作方法
+* API 设计
+```java
+public interface IApiService {
+    @GET("/users/{user}/profile")
+    Observable<Response<UserProfile>> getUserProfile(@Query("userId") String userId);
+
+    @FormUrlEncoded
+    @POST("/users/{user}/profile")
+    Observable<ResultModel> updateUserProfile(@Field("userId") String userId, @Body UserProfile profile);
+}
+```
+
 [[retrofit_intro.png]]
 
 ###内部原理
