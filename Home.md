@@ -110,9 +110,9 @@ OkHttpClient.Builder clientBuilder = new OkHttpClient().newBuilder();
 HttpLoggingInterceptor httpLoggingInterceptor = new HttpLoggingInterceptor();
 httpLoggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
 clientBuilder.addInterceptor(httpLoggingInterceptor);
-clientBuilder.addInterceptor(new AddParamIterceptor());
+clientBuilder.**addInterceptor**(new AddParamIterceptor());
 CacheInterceptor cacheInterceptor = new CacheInterceptor(mContext);
-clientBuilder.addInterceptor(new SignatureIterceptor()).addInterceptor(cacheInterceptor);
+clientBuilder.addInterceptor(new **SignatureIterceptor**()).addInterceptor(cacheInterceptor);
 sOkHttpClient = clientBuilder.build();
 cacheInterceptor.setCache(sOkHttpClient.cache());
 // 初始化 retrofit
