@@ -23,7 +23,9 @@ conn = (HttpURLConnection) myUrl.openConnection();
     }
 
 ```
+
 ## 内部实现
+
 ```java
     /**
      * Sets the stream handler factory for this VM.
@@ -75,13 +77,18 @@ conn = (HttpURLConnection) myUrl.openConnection();
 [[je0905.gif]]
 
 ## 问题:第三方Jar包怎么统一统计网络请求时间? 
+
 设置自己实现的 streamHandler + 反射 invoke 系统的handler
 
 # Retrofit 介绍及其API 简介
+
 ## Retrofit 是什么
+
 * Retrofit 是Square公司提供的高效的Http库,基于OK HTTP提供网络访问功能
 * 将底层的代码都封装起来, 应用关注业务中的数据模型和操作方法
+
 ## API 设计
+
 ```java
 public interface IUserProfileService {
     @FormUrlEncoded
@@ -94,7 +101,9 @@ public interface IUserProfileService {
 }
 
 ```
+
 ## API 使用
+
 ```java
 // 初始化OkHttp
 OkHttpClient.Builder clientBuilder = new OkHttpClient().newBuilder();
@@ -121,11 +130,15 @@ RetrofitUtil.getInstance(this)
       .subscribe(new Subscriber<Response<UserProfile>>() {
                 });
 ```
+
 ## 整体结构
+
 [[retrofit_intro.png]]
 
 ## 内部原理
-1. 动态代理
+
+### 如何实现基于接口的一步调用--动态代理
+
 ```java
   public <T> T create(final Class<T> service) {
     return (T) Proxy.newProxyInstance(service.getClassLoader(), new Class<?>[] { service },
@@ -141,37 +154,14 @@ RetrofitUtil.getInstance(this)
         });
   }
 ```
-2. CallAdapter
-
-基于注册查找机制，returnType和CallAdapter对应
-通过addCallAdapterFactory(RxJavaCallAdapterFactory.create()) 注册，在运行时通过returnType和CallAdapter 的关系找到
+### 如何实现返回结果的动态转换 Call 转换成Rx Observable
+* 通过adapter 实现，Gradle 中引入
+compile 'com.squareup.retrofit2:adapter-rxjava:2.1.0'
+* 基于注册查找机制，returnType和CallAdapter对应
+* 通过addCallAdapterFactory(RxJavaCallAdapterFactory.create()) 注册
+* 在运行时通过returnType和CallAdapter 的关系找到
 ```java
-/*
- * Copyright (C) 2015 Square, Inc.
- *
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- *
- *      http://www.apache.org/licenses/LICENSE-2.0
- *
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
- */
-package retrofit2;
 
-import java.lang.annotation.Annotation;
-import java.lang.reflect.ParameterizedType;
-import java.lang.reflect.Type;
-
-/**
- * Adapts a {@link Call} into the type of {@code T}. Instances are created by {@linkplain Factory a
- * factory} which is {@linkplain Retrofit.Builder#addCallAdapterFactory(Factory) installed} into
- * the {@link Retrofit} instance.
- */
 public interface CallAdapter<T> {
   /**
    * Returns the value type that this adapter uses when converting the HTTP response body to a Java
@@ -231,6 +221,7 @@ public interface CallAdapter<T> {
     }
   }
 }
+
 ```
 3. Converter
 设计模式
