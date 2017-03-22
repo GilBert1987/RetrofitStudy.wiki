@@ -320,6 +320,6 @@ public interface Interceptor {
 
 # 参考文献
 
-* [expressjs] (http://expressjs.com/)
-* [okhttp] (https://github.com/square/okhttp/wiki/)
-* [retrofit] (http://square.github.io/retrofit/)
+* [expressjs](http://expressjs.com/)
+* [okhttp](https://github.com/square/okhttp/wiki/)
+* [retrofit](http://square.github.io/retrofit/)
