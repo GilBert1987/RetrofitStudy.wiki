@@ -162,6 +162,19 @@ compile 'com.squareup.retrofit2:adapter-rxjava:2.1.0'
 * 基于注册查找机制，returnType和CallAdapter对应
 * 通过addCallAdapterFactory(RxJavaCallAdapterFactory.create()) 注册
 * 在运行时通过returnType和CallAdapter 的关系找到
+
+#### 动态查找
+
+```java
+    int start = adapterFactories.indexOf(skipPast) + 1;
+    for (int i = start, count = adapterFactories.size(); i < count; i++) {
+      CallAdapter<?> adapter = adapterFactories.get(i).get(returnType, annotations, this);
+      if (adapter != null) {
+        return adapter;
+      }
+    }
+```
+
 ```java
 
 public interface CallAdapter<T> {
@@ -223,12 +236,38 @@ public interface CallAdapter<T> {
     }
   }
 }
-
 ```
-3. Converter
-设计模式
 
-###项目代码分析
+### 返回值的处理 Converter
+
+By default, Retrofit can only deserialize HTTP bodies into OkHttp's ResponseBody type and it can only accept its RequestBody type for @Body.
+
+Gson: com.squareup.retrofit2:converter-gson
+Jackson: com.squareup.retrofit2:converter-jackson
+Moshi: com.squareup.retrofit2:converter-moshi
+Protobuf: com.squareup.retrofit2:converter-protobuf
+Wire: com.squareup.retrofit2:converter-wire
+Simple XML: com.squareup.retrofit2:converter-simplexml
+Scalars (primitives, boxed, and String): com.squareup.retrofit2:converter-scalars
+
+# OKHttp 接口
+
+## Interceptor
+
+```java
+public interface Interceptor {
+  Response intercept(Chain chain) throws IOException;
+
+  interface Chain {
+    Request request();
+
+    Response proceed(Request request) throws IOException;
+
+    Connection connection();
+  }
+}
+```
+# 项目代码分析
 
 ### 会增加多大的安装包
 
@@ -239,4 +278,4 @@ public interface CallAdapter<T> {
 参考文献
 http://expressjs.com/
 https://github.com/alighters/AndroidDemos
-
+https://github.com/square/okhttp/wiki/Interceptors#rewriting-responses
