@@ -154,7 +154,9 @@ RetrofitUtil.getInstance(this)
         });
   }
 ```
+
 ### 如何实现返回结果的动态转换 Call 转换成Rx Observable
+
 * 通过adapter 实现，Gradle 中引入
 compile 'com.squareup.retrofit2:adapter-rxjava:2.1.0'
 * 基于注册查找机制，returnType和CallAdapter对应
