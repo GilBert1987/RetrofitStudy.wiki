@@ -254,26 +254,17 @@ Scalars (primitives, boxed, and String): com.squareup.retrofit2:converter-scalar
 
 ## Interceptor
 
+* OkHttp uses lists to track interceptors, and interceptors are called in order.
+
 ```java
   @Override public Response execute() throws IOException {
-    synchronized (this) {
-      if (executed) throw new IllegalStateException("Already Executed");
-      executed = true;
-    }
-    try {
-      client.dispatcher().executed(this);
       Response result = getResponseWithInterceptorChain();
-      if (result == null) throw new IOException("Canceled");
-      return result;
-    } finally {
-      client.dispatcher().finished(this);
-    }
   }
 
   private Response getResponseWithInterceptorChain() throws IOException {
     // Build a full stack of interceptors.
     List<Interceptor> interceptors = new ArrayList<>();
-    interceptors.addAll(client.interceptors());
+    interceptors.addAll(client.interceptors())// 应用设置的Interceptor
     interceptors.add(retryAndFollowUpInterceptor);
     interceptors.add(new BridgeInterceptor(client.cookieJar()));
     interceptors.add(new CacheInterceptor(client.internalCache()));
@@ -289,6 +280,8 @@ Scalars (primitives, boxed, and String): com.squareup.retrofit2:converter-scalar
     return chain.proceed(originalRequest);
   }
 ```
+
+* 
 
 ```java
 public interface Interceptor {
@@ -311,10 +304,11 @@ public interface Interceptor {
 # 依赖和参考项目
 
 1. https://github.com/alighters/AndroidDemos
-2. npm modules express body-parser
+2. npm modules express body-parsre
 
 # 参考文献
 
-http://expressjs.com/
-https://github.com/alighters/AndroidDemos
-https://github.com/square/okhttp/wiki/Interceptors#rewriting-responses
+* http://expressjs.com/
+* https://github.com/alighters/AndroidDemos
+* https://github.com/square/okhttp/wiki/Interceptors
+* https://square.github.io/okhttp/3.x/okhttp/
