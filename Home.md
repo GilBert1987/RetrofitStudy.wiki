@@ -1,7 +1,7 @@
 # 目的
 学习研究并最终实现基于Retrofit OkHttp 和RxJava Gson的Android 网络请求库
 
-#### 已经完成的工作:
+# 已经完成的工作:
 * 实现AuthToken的过期和二次自动获取机制 100%
 * 实现基础的参数的自动加入 100%
 * 实现参数的加密和签名 100%
@@ -10,24 +10,21 @@
 * 方便的支持Mock 40%
 * 支持自定义Cache 100%
 
-###尚未完成
+#尚未完成
 
-### 1. 题外话 URL Connection和 OkHttp 之间的关系？
-首先是conn = (HttpURLConnection) myUrl.openConnection();
-
+# 1. 题外话 URL Connection和 OkHttp 之间的关系？
+## 对外接口
+conn = (HttpURLConnection) myUrl.openConnection();
 ```java
     public URLConnection openConnection() throws IOException {
         return streamHandler.openConnection(this);
     }
 
 ```
-
+## 内部实现
 ```java
     /**
      * Sets the stream handler factory for this VM.
-     *
-     * @throws Error if a URLStreamHandlerFactory has already been installed
-     *     for the current VM.
      */
     public static synchronized void setURLStreamHandlerFactory(URLStreamHandlerFactory factory) {
         if (streamHandlerFactory != null) {
@@ -68,12 +65,18 @@
         }
     }
 ```
-*第三方Jar包怎么统一统计网络请求时间?
+## 设计思想
+基于接口+注册
+[[je0905.gif]]
 
-###什么是Retrofit 它 的使用方法API 简介
+## 问题:第三方Jar包怎么统一统计网络请求时间? 
+设置自己实现的 streamHandler + 反射 invoke 系统的handler
+
+# Retrofit 介绍及其API 简介
+## Retrofit 是什么
 * Retrofit 是Square公司提供的高效的Http库,基于OK HTTP提供网络访问功能
 * 将底层的代码都封装起来, 应用关注业务中的数据模型和操作方法
-* API 设计
+## API 设计
 ```java
 public interface IUserProfileService {
     @FormUrlEncoded
