@@ -246,11 +246,17 @@ public interface CallAdapter<T> {
 By default, Retrofit can only deserialize HTTP bodies into OkHttp's ResponseBody type and it can only accept its RequestBody type for @Body.
 
 Gson: com.squareup.retrofit2:converter-gson
+
 Jackson: com.squareup.retrofit2:converter-jackson
+
 Moshi: com.squareup.retrofit2:converter-moshi
+
 Protobuf: com.squareup.retrofit2:converter-protobuf
+
 Wire: com.squareup.retrofit2:converter-wire
+
 Simple XML: com.squareup.retrofit2:converter-simplexml
+
 Scalars (primitives, boxed, and String): com.squareup.retrofit2:converter-scalars
 
 # OKHttp 接口
@@ -315,5 +321,5 @@ public interface Interceptor {
 # 参考文献
 
 * [expressjs] (http://expressjs.com/)
-* [okhttp] (https://github.com/square/okhttp/wiki/Interceptors)
+* [okhttp] (https://github.com/square/okhttp/wiki/)
 * [retrofit] (http://square.github.io/retrofit/)
