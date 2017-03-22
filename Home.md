@@ -1,3 +1,5 @@
+[toc]
+
 # 目的
 学习研究并最终实现基于Retrofit OkHttp 和RxJava Gson的Android 网络请求库
 
@@ -65,8 +67,11 @@ conn = (HttpURLConnection) myUrl.openConnection();
         }
     }
 ```
+
 ## 设计思想
+
 基于接口+注册
+
 [[je0905.gif]]
 
 ## 问题:第三方Jar包怎么统一统计网络请求时间? 
