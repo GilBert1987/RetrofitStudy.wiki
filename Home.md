@@ -5,12 +5,15 @@
 * 实现AuthToken的过期和二次自动获取机制 100%
 * 实现基础的参数的自动加入 100%
 * 实现参数的加密和签名 100%
-* 支持GET POST 60%
+* 支持GET POST 100%
 * 实现一个NodeJs Server 模拟真实的服务器 100%
 * 方便的支持Mock 40%
 * 支持自定义Cache 100%
 
 # 尚未完成
+
+* 安装包大小测评
+* 缓存机制深入研究
 
 # 1. 题外话 URL Connection和 OkHttp 之间的关系？
 
@@ -299,16 +302,18 @@ public interface Interceptor {
 
 # 项目代码分析
 
+服务器基于 nodejs + express
+
+客户端基于Retrotfit + Gson + Okhttp
+
 # 会增加多大的安装包
 
 # 依赖和参考项目
-
 1. https://github.com/alighters/AndroidDemos
 2. npm modules express body-parsre
 
 # 参考文献
 
-* http://expressjs.com/
-* https://github.com/alighters/AndroidDemos
-* https://github.com/square/okhttp/wiki/Interceptors
-* https://square.github.io/okhttp/3.x/okhttp/
+* [expressjs] (http://expressjs.com/)
+* [okhttp] (https://github.com/square/okhttp/wiki/Interceptors)
+* [retrofit] (http://square.github.io/retrofit/)
