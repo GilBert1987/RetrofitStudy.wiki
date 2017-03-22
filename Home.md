@@ -1,11 +1,13 @@
-####本项目的目的是学习研究并最终实现基于Retrofit OkHttp 和RxJava Gson的Android 网络请求库
+#### 本项目的目的是学习研究并最终实现基于Retrofit OkHttp 和RxJava Gson的Android 网络请求库
 * 实现AuthToken的过期和二次自动获取机制 100%
 * 实现基础的参数的自动加入 100%
 * 实现参数的加密和签名 100%
-* 支持GET POST 以及文件传输 60%
+* 支持GET POST 60%
 * 实现一个NodeJs Server 模拟真实的服务器 100%
 * 方便的支持Mock 40%
 * 支持自定义Cache 100%
+
+####尚未完成
 
 ###URL Connection和 OkHttp 之间的关系
 首先是conn = (HttpURLConnection) myUrl.openConnection();
@@ -71,14 +73,16 @@
 * API 设计
 ```java
 public interface IUserProfileService {
-    @Headers("Cache-Control: max-age=6400")
-    @GET("/users/{user}/profile")
-    Observable<Response<UserProfile>> getUserProfile(@Query("userId") String userId);
-
     @FormUrlEncoded
     @POST("/users/{user}/profile")
     Call<ResultModel> updateUserProfile(@Field("userId") String userId, @Body UserProfile profile);
+
+    @Headers("Cache-Control: max-age=6400")
+    @GET("/users/{user}/profile")
+    Observable<Response<UserProfile>> getUserProfile(@Query("userId") String userId);
 }
+
+
 ```
 * API 使用
 ```java
