@@ -1,5 +1,3 @@
-[toc]
-
 # 目的
 学习研究并最终实现基于Retrofit OkHttp 和RxJava Gson的Android 网络请求库
 
@@ -12,7 +10,7 @@
 * 方便的支持Mock 40%
 * 支持自定义Cache 100%
 
-#尚未完成
+# 尚未完成
 
 # 1. 题外话 URL Connection和 OkHttp 之间的关系？
 ## 对外接口
@@ -93,10 +91,10 @@ public interface IUserProfileService {
     Observable<Response<UserProfile>> getUserProfile(@Query("userId") String userId);
 }
 
-
 ```
-* API 使用
+## API 使用
 ```java
+// 初始化OkHttp
 OkHttpClient.Builder clientBuilder = new OkHttpClient().newBuilder();
 HttpLoggingInterceptor httpLoggingInterceptor = new HttpLoggingInterceptor();
 httpLoggingInterceptor.setLevel(HttpLoggingInterceptor.Level.BODY);
@@ -106,31 +104,28 @@ CacheInterceptor cacheInterceptor = new CacheInterceptor(mContext);
 clientBuilder.addInterceptor(new SignatureIterceptor()).addInterceptor(cacheInterceptor);
 sOkHttpClient = clientBuilder.build();
 cacheInterceptor.setCache(sOkHttpClient.cache());
+// 初始化 retrofit
 sRetrofit = new Retrofit.Builder().client(sOkHttpClient)
                         .baseUrl(API)
                         .addCallAdapterFactory(RxJavaCallAdapterFactory.create())
                         .addConverterFactory(GsonConverterFactory.create())
                         .build();
-
+//调用API
 RetrofitUtil.getInstance(this)
-      .get(IUserProfileService.class)
+      .create(IUserProfileService.class)
       .getUserProfile("498238400")
       .subscribeOn(Schedulers.io())
       .observeOn(AndroidSchedulers.mainThread())
       .subscribe(new Subscriber<Response<UserProfile>>() {
                 });
 ```
-
+## 整体结构
 [[retrofit_intro.png]]
 
-###内部原理
+## 内部原理
 1. 动态代理
 ```java
   public <T> T create(final Class<T> service) {
-    Utils.validateServiceInterface(service);
-    if (validateEagerly) {
-      eagerlyValidateMethods(service);
-    }
     return (T) Proxy.newProxyInstance(service.getClassLoader(), new Class<?>[] { service },
         new InvocationHandler() {
           private final Platform platform = Platform.get();
