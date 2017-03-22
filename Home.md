@@ -1,4 +1,5 @@
 #### 本项目的目的是学习研究并最终实现基于Retrofit OkHttp 和RxJava Gson的Android 网络请求库
+###已经完成的工作
 * 实现AuthToken的过期和二次自动获取机制 100%
 * 实现基础的参数的自动加入 100%
 * 实现参数的加密和签名 100%
@@ -7,9 +8,9 @@
 * 方便的支持Mock 40%
 * 支持自定义Cache 100%
 
-####尚未完成
+###尚未完成
 
-###URL Connection和 OkHttp 之间的关系
+### 1. 题外话 URL Connection和 OkHttp 之间的关系？
 首先是conn = (HttpURLConnection) myUrl.openConnection();
 
 ```java
