@@ -277,7 +277,7 @@ Scalars (primitives, boxed, and String): com.squareup.retrofit2:converter-scalar
     interceptors.add(retryAndFollowUpInterceptor);
     interceptors.add(new BridgeInterceptor(client.cookieJar()));
     interceptors.add(new CacheInterceptor(client.internalCache()));
-    interceptors.add(new ConnectInterceptor(client));
+    interceptors.add(new ConnectInterceptor(client)); // 执行真正的网络请求
     if (!retryAndFollowUpInterceptor.isForWebSocket()) {
       interceptors.addAll(client.networkInterceptors());
     }
@@ -289,6 +289,7 @@ Scalars (primitives, boxed, and String): com.squareup.retrofit2:converter-scalar
     return chain.proceed(originalRequest);
   }
 ```
+
 ```java
 public interface Interceptor {
   Response intercept(Chain chain) throws IOException;
@@ -302,15 +303,18 @@ public interface Interceptor {
   }
 }
 ```
+
 # 项目代码分析
 
-### 会增加多大的安装包
+# 会增加多大的安装包
 
-依赖和参考项目
+# 依赖和参考项目
+
 1. https://github.com/alighters/AndroidDemos
 2. npm modules express body-parser
 
-参考文献
+# 参考文献
+
 http://expressjs.com/
 https://github.com/alighters/AndroidDemos
 https://github.com/square/okhttp/wiki/Interceptors#rewriting-responses
