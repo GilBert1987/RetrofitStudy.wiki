@@ -261,9 +261,14 @@ Scalars (primitives, boxed, and String): com.squareup.retrofit2:converter-scalar
 
 # OKHttp 接口
 
+## 中
+## 支持Authenticator，服务器返回401的时候回调，可以自定义retry次数 
+
+## Per-call Configuration
+
 ## Interceptor
 
-* OkHttp uses lists to track interceptors, and interceptors are called in order.
+* OkHttp 使用List 管理Interceptor，按照先后顺序至执行
 
 ```java
   @Override public Response execute() throws IOException {
