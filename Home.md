@@ -387,6 +387,11 @@ public class ApiModel<T> {
 }
 ```
 
+## Mock 服务器
+
+基于org.nanohttpd:nanohttpd:2.3.1
+设置Interceptor 截断网络链接，读取本地文件。
+
 # 会增加多大的安装包
 
 # 依赖和参考项目
