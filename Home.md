@@ -168,7 +168,7 @@ compile 'com.squareup.retrofit2:adapter-rxjava:2.1.0'
 * 通过addCallAdapterFactory(RxJavaCallAdapterFactory.create()) 注册
 * 在运行时通过returnType和CallAdapter 的关系找到
 
-#### 动态查找
+### 动态查找
 
 ```java
     int start = adapterFactories.indexOf(skipPast) + 1;
