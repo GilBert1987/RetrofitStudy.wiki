@@ -261,10 +261,17 @@ Scalars (primitives, boxed, and String): com.squareup.retrofit2:converter-scalar
 
 # OKHttp 接口
 
-## 中
+## 支持GET POST form stream file multipart cookie 设置Timeout
+
+## 支持同步异步调用
+
+## 支持连接缓存，连接池，支持ProxySelector
+
 ## 支持Authenticator，服务器返回401的时候回调，可以自定义retry次数 
 
 ## Per-call Configuration
+
+## 良好的支持Https HostVerifier && CertPinning
 
 ## Interceptor
 
@@ -326,5 +333,5 @@ public interface Interceptor {
 # 参考文献
 
 * [expressjs](http://expressjs.com/)
-* [okhttp](https://github.com/square/okhttp/wiki/)
+* [okhttp WIKI](https://github.com/square/okhttp/wiki/)
 * [retrofit](http://square.github.io/retrofit/)
