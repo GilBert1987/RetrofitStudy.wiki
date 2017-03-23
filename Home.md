@@ -320,9 +320,72 @@ public interface Interceptor {
 
 # 项目代码分析
 
-服务器基于 nodejs + express
+## 服务器基于 nodejs + express + npm包管理器
 
-客户端基于Retrotfit + Gson + Okhttp
+## 客户端基于Retrotfit + Gson + Okhttp
+
+### 统一的responseBody 格式
+
+// type是具体的类型 JavaBean.class
+```java
+    @Override
+    public Converter<ResponseBody, ?> responseBodyConverter(final Type type, Annotation[] annotations, Retrofit retrofit) {
+        Type newType = new ParameterizedType() {
+            @Override
+            public Type[] getActualTypeArguments() {
+                return new Type[] { type };
+            }
+
+            @Override
+            public Type getOwnerType() {
+                return null;
+            }
+
+            @Override
+            public Type getRawType() {
+                return ApiModel.class; //公共基类
+            }
+        };
+        TypeAdapter<?> adapter = gson.getAdapter(TypeToken.get(newType));
+        return new GsonResponseBodyConverter<>(adapter);
+    }
+
+final class GsonResponseBodyConverter<T> implements Converter<ResponseBody, Object> {
+
+    private final TypeAdapter<T> adapter;
+
+    GsonResponseBodyConverter(TypeAdapter<T> adapter) {
+        this.adapter = adapter;
+    }
+
+    @Override
+    public Object convert(ResponseBody value) throws IOException {
+        try {
+            ApiModel apiModel = (ApiModel) adapter.fromJson(value.charStream());
+            if (apiModel.mErrorCode == ErrorCode.TOKEN_NOT_EXIST) {
+                throw new TokenNotExistException();
+            } else if (apiModel.mErrorCode == ErrorCode.TOKEN_INVALID) {
+                throw new TokenInvalidException();
+            } else if (apiModel.mErrorCode != 0) {
+                // 特定 API 的错误，在相应的 Subscriber 的 onError 的方法中进行处理
+                throw new ApiException();
+            } else {
+                return apiModel.data;
+            }
+        } finally {
+            value.close();
+        }}
+}
+
+public class ApiModel<T> {
+    @SerializedName("error_code")
+    public int mErrorCode; // 链接成功，但服务器异常
+    @SerializedName("error_desc")
+    public String mErrorDesc; // 服务器异常的描述
+
+    public T data;
+}
+```
 
 # 会增加多大的安装包
 
